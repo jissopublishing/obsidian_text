@@ -1,0 +1,16 @@
+.DS_Store
+
+# Office lock files
+~$*
+
+# Obsidian per-device state
+.obsidian/workspace*.json
+
+# Audio/video and work files (not synced)
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.mov
+work/
+Logs/
