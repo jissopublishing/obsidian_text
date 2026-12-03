@@ -200,7 +200,7 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
   - `creative_generate_speech` は安定性を指定できず、呼ぶとすぐ生成が走る（既定0.5）。**安定性100にするには**: ノードを作る（`creative_add_flow_node`、tts / eleven_v3、プロンプトに本文）→ `creative_update_node` で `model_parameters={"voice_id":..., "voice_settings":{"stability":1}}` → `creative_get_flow_node` で `stability:1` を確認 → `creative_run_flow_nodes`（`generations_count=1`、1ノード1回だけ）。
   - 1講義につき `creative_create_flow` で flow を1つ作り、全パートを同じ flow_id で生成する。完了は `creative_get_generations` で確認し、`preview_url` の mp3 を `work/tts/<番号>/` に curl で取る。
   - 結合: パート間に0.8秒の無音を入れて `ffmpeg ... concat` で1本にする。出力名 `{番号}. {科目略称}_{タイトル}.mp3`。
-  - **保存先（厚生年金）: `~/git/Obsidian_厚生年金/26_社労士24/音声/`**（2026-12-03 斎藤さん指定。mp3 は .gitignore 済み）。他の科目は保存先を確認する。
+  - **保存先（厚生年金）: Google Drive（jissopublishing アカウント）`~/Library/CloudStorage/GoogleDrive-jissopublishing@gmail.com/マイドライブ/Obsidian_厚生年金/24_厚年_社労士24/音声/`**（2026-12-03 斎藤さん指定。Mac の Google Drive 同期フォルダにコピーすれば上がる）。git の保管庫には置かない。他の科目は保存先を確認する。
   - **「Part1は以上です」「Part2、続きです」などのパートのつなぎの言葉は入れない**（2026-12-03 斎藤さん指定。1本に結合するので不要）。最後のパートだけ「以上です。」で締める。
   - **「第2号」などの算用数字は読み違えることがある**（165で「第2号」→「第1号」、「第4号」→「第3号」と読まれた）。**「第一号」「第二号」のように漢数字で書く**と正しく読まれた。号・条・項・級など意味が変わる数字は漢数字にする。
   - 読み違いが一部だけなら、その部分だけ短いノードで作り直し、元の音声の無音の位置（`silencedetect`）で切ってつなぎ直す（クレジットの節約）。
