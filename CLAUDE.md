@@ -191,9 +191,12 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
 - 検品: 文字数 ÷ 秒数 が 5.0〜7.5 文字/秒 か確認。8.0 超は途中切れ・崩れを疑う。
 - 音声ファイルは GitHub に上げない（Google Drive 側で保管）。
 - **Mac では ElevenLabs の MCP コネクタで生成できる（2026-12-03 確認、APIキー不要）。**
-  - `creative_generate_speech`: `model_id=eleven_v3`、`voice_id=se0sd4QkCCpUN93j6Cu6`（Hiroyuki - Japanese mild male middle age。似た名前の cloned 版 `Hiroyuki - Japanese male` と取り違えない）、**`generations_count=1`**（既定の2だとクレジットが倍になる）。安定性はこの経路では指定できない。
+  - 設定: `model_id=eleven_v3`、`voice_id=se0sd4QkCCpUN93j6Cu6`（Hiroyuki - Japanese mild male middle age。似た名前の cloned 版 `Hiroyuki - Japanese male` と取り違えない）、**安定性100（`voice_settings: {"stability": 1}`、Robust）**、**`generations_count=1`**（既定の2だとクレジットが倍になる）。
+  - `creative_generate_speech` は安定性を指定できず、呼ぶとすぐ生成が走る（既定0.5）。**安定性100にするには**: ノードを作る（`creative_add_flow_node`、tts / eleven_v3、プロンプトに本文）→ `creative_update_node` で `model_parameters={"voice_id":..., "voice_settings":{"stability":1}}` → `creative_get_flow_node` で `stability:1` を確認 → `creative_run_flow_nodes`（`generations_count=1`、1ノード1回だけ）。
   - 1講義につき `creative_create_flow` で flow を1つ作り、全パートを同じ flow_id で生成する。完了は `creative_get_generations` で確認し、`preview_url` の mp3 を `work/tts/<番号>/` に curl で取る。
   - 結合: パート間に0.8秒の無音を入れて `ffmpeg ... concat` で1本にする。出力名 `{番号}. {科目略称}_{タイトル}.mp3`。
+  - **保存先（厚生年金）: `~/git/Obsidian_厚生年金/26_社労士24/音声/`**（2026-12-03 斎藤さん指定。mp3 は .gitignore 済み）。他の科目は保存先を確認する。
+  - 165 総則は安定性0.5（既定）で生成済み。
   - 検品は文字/秒に加えて、生成音声を whisper-cli で聞き取り、入力文と照合する。箇条書きが多いパートは間が長く4字/秒台になることがあるが、聞き取り結果が最後まで一致していれば正常。
   - 斎藤さんの指示: 長文は一定の文字数（約900文字以下）で分割して生成し、最後に1つの音声にマージする。
 
