@@ -190,6 +190,10 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
 - パートごとの確認なしで自動生成してよい。ただし**生成（API呼び出し）は1パートにつき1回だけ**。失敗に見えても再実行せず、まず報告する（クレジットが二重に減る）。
 - 検品: 文字数 ÷ 秒数 が 5.0〜7.5 文字/秒 か確認。8.0 超は途中切れ・崩れを疑う。
 - 音声ファイルは GitHub に上げない（Google Drive 側で保管）。
+- **Google ドライブへの保存は、Google ドライブのコネクタで直接アップロードする**（2026-12-03 斎藤さん指定）。Mac に Google Drive for desktop が入っておらず、`~/Library/CloudStorage/GoogleDrive-*` に置いても同期されないため。
+  - コネクタのアカウントは jissopublishing。保存先はマイドライブの `社労士24_音声/<科目略称>/`（例: `社労士24_音声/厚年`、フォルダ ID 1RbP_POnCpMLnz3iVKgDnZTALnopG8IRT。親の `社労士24_音声` は 1ExXQhsMZx6E63hJldWgm7WJO_m8-EJ3I）。科目のフォルダが無ければ作る。
+  - 手元の音声は各保管庫の `…/音声/` に置かれている（例: `Obsidian_厚生年金/26_社労士24/音声/`、mp3 は .gitignore 済み）。
+  - 作業フォルダの外のファイルは参照で送れないので、`work/upload/` にコピーしてから `create_file`（`base64Content` に `sha256:<hash>:<絶対パス>`、`contentMimeType: audio/mpeg`、`disableConversionToGoogleType: true`）。終わったらコピーを消し、サイズが合うか確認する。
 - **Mac では ElevenLabs の MCP コネクタで生成できる（2026-12-03 確認、APIキー不要）。**
   - 設定: `model_id=eleven_v3`、`voice_id=se0sd4QkCCpUN93j6Cu6`（Hiroyuki - Japanese mild male middle age。似た名前の cloned 版 `Hiroyuki - Japanese male` と取り違えない）、**安定性100（`voice_settings: {"stability": 1}`、Robust）**、**`generations_count=1`**（既定の2だとクレジットが倍になる）。
   - `creative_generate_speech` は安定性を指定できず、呼ぶとすぐ生成が走る（既定0.5）。**安定性100にするには**: ノードを作る（`creative_add_flow_node`、tts / eleven_v3、プロンプトに本文）→ `creative_update_node` で `model_parameters={"voice_id":..., "voice_settings":{"stability":1}}` → `creative_get_flow_node` で `stability:1` を確認 → `creative_run_flow_nodes`（`generations_count=1`、1ノード1回だけ）。
