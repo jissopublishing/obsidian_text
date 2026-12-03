@@ -190,6 +190,12 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
 - パートごとの確認なしで自動生成してよい。ただし**生成（API呼び出し）は1パートにつき1回だけ**。失敗に見えても再実行せず、まず報告する（クレジットが二重に減る）。
 - 検品: 文字数 ÷ 秒数 が 5.0〜7.5 文字/秒 か確認。8.0 超は途中切れ・崩れを疑う。
 - 音声ファイルは GitHub に上げない（Google Drive 側で保管）。
+- **Mac では ElevenLabs の MCP コネクタで生成できる（2026-12-03 確認、APIキー不要）。**
+  - `creative_generate_speech`: `model_id=eleven_v3`、`voice_id=se0sd4QkCCpUN93j6Cu6`（Hiroyuki - Japanese mild male middle age。似た名前の cloned 版 `Hiroyuki - Japanese male` と取り違えない）、**`generations_count=1`**（既定の2だとクレジットが倍になる）。安定性はこの経路では指定できない。
+  - 1講義につき `creative_create_flow` で flow を1つ作り、全パートを同じ flow_id で生成する。完了は `creative_get_generations` で確認し、`preview_url` の mp3 を `work/tts/<番号>/` に curl で取る。
+  - 結合: パート間に0.8秒の無音を入れて `ffmpeg ... concat` で1本にする。出力名 `{番号}. {科目略称}_{タイトル}.mp3`。
+  - 検品は文字/秒に加えて、生成音声を whisper-cli で聞き取り、入力文と照合する。箇条書きが多いパートは間が長く4字/秒台になることがあるが、聞き取り結果が最後まで一致していれば正常。
+  - 斎藤さんの指示: 長文は一定の文字数（約900文字以下）で分割して生成し、最後に1つの音声にマージする。
 
 ## 7. 既知のトラブル
 - 途中で接続が切れたら、成果物を手元に残したまま再開し、続きから保存する。
