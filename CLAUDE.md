@@ -191,10 +191,10 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
 - 検品: 文字数 ÷ 秒数 が 5.0〜7.5 文字/秒 か確認。8.0 超は途中切れ・崩れを疑う。
 - 音声ファイルは GitHub に上げない（Google Drive 側で保管）。
 - **音声の保存先（Google ドライブ、2026-12-03 斎藤さん指定）**: jissopublishing のマイドライブ `Obsidian_厚生年金/24_厚年_社労士24/音声`（フォルダ https://drive.google.com/drive/folders/1fSM8YuwDP3jhrnGE2r7rh-Fi7IDSK8cV ）。他の科目も同じ形（`Obsidian_<科目>/<番号>_<略称>_社労士24/音声`）になると思われるが、新しい科目は斎藤さんに確認する。
-  - Mac に Google Drive for desktop が入っていないため、`~/Library/CloudStorage/GoogleDrive-*` に置いても同期されない。
+  - **Mac には Google Drive for desktop が入っていて動いている（2026-12-04 確認）。`~/Library/CloudStorage/GoogleDrive-jissopublishing@gmail.com/マイドライブ/...` にコピーすれば Drive に上がる。** 上がったかは `xattr -l <ファイル>` に `com.google.drivefs.item-id` が付いているかで確かめる。
   - Google ドライブのコネクタ（jissopublishing）は自分で作ったファイルしか見えず、既存の `Obsidian_厚生年金` などには書き込めない。
-  - **やり方: 斎藤さんの Chrome（hsaito.iaca でログイン、上記フォルダは共有されている）で上げる。** 手元の mp3 を `work/upload/` にコピー → フォルダを開く → JS で `HTMLInputElement.prototype.click` を一時的に差し替えてファイル選択ダイアログを開かせずに input を捕まえる → 「新規 → ファイルのアップロード」を押す → 捕まえた input に `file_upload` で mp3 を渡す → click を元に戻す → 一覧に出たか確認 → `work/upload/` を消す。1回の file_upload は 10MB まで。
-  - 手元の音声は各保管庫の `…/音声/` にある（例: `Obsidian_厚生年金/26_社労士24/音声/`、mp3 は .gitignore 済み）。
+  - 予備の方法（同期フォルダが使えないとき）: 斎藤さんの Chrome（hsaito.iaca でログイン、上記フォルダは共有されている）で上げる。 手元の mp3 を `work/upload/` にコピー → フォルダを開く → JS で `HTMLInputElement.prototype.click` を一時的に差し替えてファイル選択ダイアログを開かせずに input を捕まえる → 「新規 → ファイルのアップロード」を押す → 捕まえた input に `file_upload` で mp3 を渡す → click を元に戻す → 一覧に出たか確認 → `work/upload/` を消す。1回の file_upload は 10MB まで。
+  - 作業用の mp3 は `work/tts/<番号>/` に残る（GitHub には上げない）。
 - **Mac では ElevenLabs の MCP コネクタで生成できる（2026-12-03 確認、APIキー不要）。**
   - 設定: `model_id=eleven_v3`、`voice_id=se0sd4QkCCpUN93j6Cu6`（Hiroyuki - Japanese mild male middle age。似た名前の cloned 版 `Hiroyuki - Japanese male` と取り違えない）、**安定性100（`voice_settings: {"stability": 1}`、Robust）**、**`generations_count=1`**（既定の2だとクレジットが倍になる）。
   - `creative_generate_speech` は安定性を指定できず、呼ぶとすぐ生成が走る（既定0.5）。**安定性100にするには**: ノードを作る（`creative_add_flow_node`、tts / eleven_v3、プロンプトに本文）→ `creative_update_node` で `model_parameters={"voice_id":..., "voice_settings":{"stability":1}}` → `creative_get_flow_node` で `stability:1` を確認 → `creative_run_flow_nodes`（`generations_count=1`、1ノード1回だけ）。
