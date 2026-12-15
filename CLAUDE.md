@@ -197,7 +197,7 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
 - 検品: 文字数 ÷ 秒数 が 5.0〜7.5 文字/秒 か確認。8.0 超は途中切れ・崩れを疑う。
 - 音声ファイルは GitHub に上げない（Google Drive 側で保管）。
 - **音声の保存先（Google ドライブ、2026-12-03 斎藤さん指定）**: jissopublishing のマイドライブ `Obsidian_厚生年金/24_厚年_社労士24/音声`（フォルダ https://drive.google.com/drive/folders/1fSM8YuwDP3jhrnGE2r7rh-Fi7IDSK8cV ）。他の科目も同じ形（`Obsidian_<科目>/<番号>_<略称>_社労士24/音声`）になると思われるが、新しい科目は斎藤さんに確認する。
-  - **Mac には Google Drive for desktop が入っていて動いている（2026-12-04 確認）。`~/Library/CloudStorage/GoogleDrive-jissopublishing@gmail.com/マイドライブ/...` にコピーすれば Drive に上がる。** 上がったかは `xattr -l <ファイル>` に `com.google.drivefs.item-id` が付いているかで確かめる。
+  - **Mac には Google Drive for desktop が入っていて動いている（2026-12-04 確認）。`~/Library/CloudStorage/GoogleDrive-jissopublishing@gmail.com/マイドライブ/...` にコピーすれば Drive に上がる。** 上がったかは `xattr -l <ファイル>` に `com.google.drivefs.item-id#S` が付いているかで確かめる（値は `xattr -p 'com.google.drivefs.item-id#S' <ファイル>`）。
   - Google ドライブのコネクタ（jissopublishing）は自分で作ったファイルしか見えず、既存の `Obsidian_厚生年金` などには書き込めない。
   - 予備の方法（同期フォルダが使えないとき）: 斎藤さんの Chrome（hsaito.iaca でログイン、上記フォルダは共有されている）で上げる。 手元の mp3 を `work/upload/` にコピー → フォルダを開く → JS で `HTMLInputElement.prototype.click` を一時的に差し替えてファイル選択ダイアログを開かせずに input を捕まえる → 「新規 → ファイルのアップロード」を押す → 捕まえた input に `file_upload` で mp3 を渡す → click を元に戻す → 一覧に出たか確認 → `work/upload/` を消す。1回の file_upload は 10MB まで。
   - 作業用の mp3 は `work/tts/<番号>/` に残る（GitHub には上げない）。
@@ -208,14 +208,14 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
   - 結合: パート間に0.8秒の無音を入れて `ffmpeg ... concat` で1本にする。出力名 `{番号}. {科目略称}_{タイトル}.mp3`。
   - **保存先（厚生年金）: Google Drive（jissopublishing アカウント）`~/Library/CloudStorage/GoogleDrive-jissopublishing@gmail.com/マイドライブ/Obsidian_厚生年金/24_厚年_社労士24/音声/`**（2026-12-03 斎藤さん指定。Mac の Google Drive 同期フォルダにコピーすれば上がる）。git の保管庫には置かない。他の科目は保存先を確認する。
   - **「Part1は以上です」「Part2、続きです」などのパートのつなぎの言葉は入れない**（2026-12-03 斎藤さん指定。1本に結合するので不要）。最後のパートだけ「以上です。」で締める。
-  - **「第2号」などの算用数字は読み違えることがある**（165で「第2号」→「第1号」、「第4号」→「第3号」と読まれた）。**「第一号」「第二号」のように漢数字で書く**と正しく読まれた。号・条・項・級など意味が変わる数字は漢数字にする。
+  - **「第2号」などの算用数字は読み違えることがある**（165で「第2号」→「第1号」、「第4号」→「第3号」と読まれた）。**「第一号」「第二号」のように漢数字で書く**と正しく読まれた。号・条・項・級など意味が変わる数字は漢数字にする。ただし漢数字でも読み違えることがある（171 P8 で「第二号」→「第一号」）。検品で号の数字は必ず聞き取りと照合する。
   - 読み違いが一部だけなら、その部分だけ短いノードで作り直し、元の音声の無音の位置（`silencedetect`）で切ってつなぎ直す（クレジットの節約）。
   - 165 総則は安定性100・つなぎなしで作り直し、実施機関の一覧部分を漢数字で差し替え済み。
   - 検品は文字/秒に加えて、生成音声を whisper-cli で聞き取り、入力文と照合する。箇条書きが多いパートは間が長く4字/秒台になることがあるが、聞き取り結果が最後まで一致していれば正常。
   - 斎藤さんの指示: 長文は一定の文字数（約900文字以下）で分割して生成し、最後に1つの音声にマージする。
   - **同時に生成するのは3パートまで。** 2026-12-04 に5並列（計100パート超）で回したら13パートが failed になった。`creative_run_flow_nodes` の node_ids は1回3つまでにし、完了を待ってから次を実行すると failed は0だった。failed のノードは作り直さず、斎藤さんに確認してから実行する。
   - セッションが途中で切れることがある。再開時は、手元の `work/tts/<番号>/` と ElevenLabs の flow（`creative_list_flows` search="厚年" → `creative_get_flow` の node_run_states）を照らして、not_run のノードだけ実行する。completed は取得だけ、failed は確認待ち。進み具合は `work/tts/progress.log` に1講義ごとに書く。
-  - 厚生年金 165〜187 の音声化状況は Daily/2026-12-10.md の「音声化作業記録」を参照。
+  - 厚生年金 165〜187 の音声化は 2026-12-15 に23本すべて完了（Daily/2026-12-10.md と 2026-12-15.md の「音声化作業記録」）。読み違い疑い4か所が未修正。
 
 ## 7. 既知のトラブル
 - 途中で接続が切れたら、成果物を手元に残したまま再開し、続きから保存する。
