@@ -7,6 +7,14 @@
           { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/obsidian_log.py\" || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/obsidian_log.py\"", "timeout": 90 }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/obsidian_log.py\" || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/obsidian_log.py\"", "timeout": 90 }
+        ]
+      }
     ]
   }
 }
