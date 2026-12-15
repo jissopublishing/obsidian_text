@@ -219,6 +219,7 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
   - セッションが途中で切れることがある。再開時は、手元の `work/tts/<番号>/` と ElevenLabs の flow（`creative_list_flows` search="厚年" → `creative_get_flow` の node_run_states）を照らして、not_run のノードだけ実行する。completed は取得だけ、failed は確認待ち。進み具合は `work/tts/progress.log` に1講義ごとに書く。
   - 厚生年金 165〜187 の音声化は 2026-12-15 に23本すべて完了（Daily/2026-12-10.md と 2026-12-15.md の「音声化作業記録」）。読み違い疑い4か所が未修正。
   - **1.75倍速版**（2026-12-15 斎藤さん依頼）: `ffmpeg -i in.mp3 -filter:a "atempo=1.75" -b:a 128k "{元の名前}_1.75倍速.mp3"`（声の高さは変わらない）。保存先は音声フォルダの中の `1.75倍速/`。元の等速版は残す。作業用は `work/tts/x175/`。厚生年金 165〜187 の23本は作成済み。
+  - **国民年金 138〜163 の音声**（2026-12-15 斎藤さん依頼）: 保存先は Drive（jissopublishing）`Obsidian_国民年金/24_国年_社労士24/音声/`（等速版）と `音声/1.75倍速/`。作業フォルダは `work/tts_kokunen/<番号>/`、進み具合は `work/tts_kokunen/progress.log`。flow 名は「{番号} 国年 {タイトル}」。
 
 ## 7. 既知のトラブル
 - 途中で接続が切れたら、成果物を手元に残したまま再開し、続きから保存する。
