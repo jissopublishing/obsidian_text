@@ -189,6 +189,7 @@ whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin -f N.wav -l ja 
 - **厚生年金（2026-12-16）**: `Obsidian_厚生年金/26_社労士24/4. カード/01_厚年_総則_カード.md` 〜 `19_厚年_雑則_カード.md`（19本、空欄 計1,509、カード651枚、タグ `#flashcards/厚年`）。国年と同じ方法（`work/mark_blanks_kokunen.py` の全体版PDF名を `厚生年金保険法レクチャーテキスト` に、章の範囲を1〜19に替えて実行）。11章は解答PDF名で「65」が抜けている（`11_厚年_歳からの老齢厚生年金_解答.pdf`）ので、カード名は `11_厚年_65歳からの老齢厚生年金_カード.md` にした。
 - **カードをめくるには、その保管庫に Spaced Repetition プラグインが要る。** 2026-12-16、厚年・国年の保管庫に入っていなかったため、健保の保管庫から `.obsidian/plugins/obsidian-spaced-repetition/`（main.js・manifest.json・styles.css と data.json の settings だけ）をコピーし、`community-plugins.json` に追加、`hotkeys.json` に復習の Cmd+R を追加した（元の2ファイルは `old-…json` として残した）。Obsidian は再起動しないと読み込まない。新しい科目でカードを作るときは、先にプラグインがあるか確かめる。
 - スマホ（Android、Termux で git pull して同期）の新しい Obsidian では、プラグインのリボンアイコンが左メニューに出ない。そのため厚年・国年の `.obsidian/command-palette.json` の `pinned` の先頭に `obsidian-spaced-repetition:srs-review-flashcards` を入れ、コマンドパレットを開くとすぐ「Review flashcards from all notes」を押せるようにした（2026-12-16）。国年は `.gitignore` でプラグイン本体を上げないので、スマホでは自分でインストールする。
+- **スマホで画面を上から下に引くと復習画面を開く設定**は、保管庫の `.obsidian/app.json` の `"mobilePullAction": "obsidian-spaced-repetition:srs-review-flashcards"`。スマホだけで設定すると、`git pull` のたびに Mac の app.json で上書きされて消える。2026-12-16、健保・厚年・国年の app.json に入れて push した（Obsidian 本体 1.15.1 でキー名を確認）。
 - スクラッチ（/private/tmp/...）は日付が変わると消えることがある。PyMuPDF の venv はその都度作り直す。
 - 国年の穴埋めPDF（`anaume.py` で作ったもの）は、赤字・青字でも同じ行に黒字が無い語などは空欄にしていない。カードは穴埋めPDFで空欄になっている語だけを `==` にした。
 
